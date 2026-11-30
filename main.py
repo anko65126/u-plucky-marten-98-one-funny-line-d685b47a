@@ -30,6 +30,8 @@ def main() -> None:
     size = len(LINE)
     if not MIN_CHARS <= size <= MAX_CHARS:
         raise ValueError(f"entry is {size} characters, outside 1-200")
+    if LINE != LINE.strip():
+        raise ValueError("entry has leading or trailing whitespace")
     # 161 characters: one line, no exclamation, no emoji.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
